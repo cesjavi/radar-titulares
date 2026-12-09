@@ -80,6 +80,8 @@ uvicorn radar.web.app:create_app --factory --reload --port 8000
 
 Después abrí <http://127.0.0.1:8000>.
 
+---
+
 
 si queres abrir en un túnel SSH (osea que se ejecute por ejemplo en un servidor sin entorno gráfico como por ejemplo linux ubuntu server y lo visualizas en tu compu personal con interfaz gráfica como macos de mac en localhost 8001):
 
@@ -89,7 +91,7 @@ ejemplo de comando para abrir un túnel SSH, la ip en este caso es 192.16.0.56 (
 el puerto de mi pc local es 8001
 
 
-la app web se ejecuta remotamente en un servidor, enn el puerto 8000
+la app web se ejecuta remotamente en un servidor, en el puerto 8000
 
 
 axeldamian es un usuario en mi servidor
