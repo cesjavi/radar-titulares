@@ -452,3 +452,23 @@ VERCEL.md      despliegue en Vercel con PostgreSQL en Neon
 deploy/systemd unidades web, recolección y timer
 tests/         login, permisos, persistencia, adaptadores, red, recolector, análisis, alertas, panel, PostgreSQL/Vercel
 ```
+
+## como entrar
+
+la web original es:
+```
+https://radar-titulares.vercel.app/
+```
+
+como es https, tiene un certificado ssl
+
+lo que se hace es redirigir de un dominio web mas simple (http://radar.from-ar.com/) con http (sin cerificado ssl) hacia el original (https)
+eso se hace mediante webhop del servicio dyn dns
+```
+http://radar.from-ar.com/
+```
+
+no se puede habilitar el "cloaking" (que se muestre en la URL web http://radar.from-ar.com y que quede fija, osea que redirija su contenido web, pero la URL no), no se puede habilitar porque pasa de http a https (no certificado ssl a certificado ssl), en realidad se puede hacer, pero la idea es hacer las cosas simples por ahora, y con un dominio web común se puede realizar más simple (pero es pago).
+
+
+el from-ar se eligió de entre una lista de dominios que ya existen (no es 100% libre, el from-ar quedaba simple y entendible, el subdominio radar si se escogió 100% libre)
