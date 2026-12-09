@@ -108,19 +108,25 @@ así se ve la web de radar cuando apenas entras por 8001 que apunta a 8000:
 cuando abris un túnel SSH, lo haces en una consola/terminal/tty ejecutás un comando, se inicia sesión en el servidor y tenés que dejar abierta la terminal, así tenes abierto un tunel ssh y podes ejecutar cosas localmente, pero en realidad se ejecutan en otro lado (como en un servidor, eto sirve para ver webs porque en el servidor solo hay comandos)
 
 
-![app web de radar](assets/images/img3.png)
+![tunel sssh](assets/images/img3.png)
 
 
 algo que quiero mencionar es que uso macos y se me rompió visual studio code, aí que lo ejecuto en mi servidor y lo visualizo como web a visual studio code, funciona perfecto, igual que la IDE, dejó alguna imágenes:
 
 
-![app web de radar](assets/images/img4.png)
+![terminal en ide](assets/images/img4.png)
 
 
-![app web de radar](assets/images/img5.png)
+![ide web](assets/images/img5.png)
 
 
-no recuerdo como hice eo, pero es algo sencillo de hacer
+no recuerdo como hice eso, pero es algo sencillo de hacer
+
+
+como se ve el radar:
+
+
+![app web de radar](assets/images/img6.png)
 
 
 ### Modo demo (datos ficticios)
