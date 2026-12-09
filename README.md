@@ -80,6 +80,47 @@ uvicorn radar.web.app:create_app --factory --reload --port 8000
 
 Después abrí <http://127.0.0.1:8000>.
 
+
+si queres abrir en un túnel SSH (osea que se ejecute por ejemplo en un servidor sin entorno gráfico como por ejemplo linux ubuntu server y lo visualizas en tu compu personal con interfaz gráfica como macos de mac en localhost 8001):
+
+ejemplo de comando para abrir un túnel SSH, la ip en este caso es 192.16.0.56 (privada)
+
+
+el puerto de mi pc local es 8001
+
+
+la app web se ejecuta remotamente en un servidor, enn el puerto 8000
+
+
+axeldamian es un usuario en mi servidor
+
+
+```
+ssh -L 8001:localhost:8000 axeldamian@192.168.0.56
+```
+
+así se ve la web de radar cuando apenas entras por 8001 que apunta a 8000:
+
+![app web de radar](assets/images/img1.png)
+
+cuando abris un túnel SSH, lo haces en una consola/terminal/tty ejecutás un comando, se inicia sesión en el servidor y tenés que dejar abierta la terminal, así tenes abierto un tunel ssh y podes ejecutar cosas localmente, pero en realidad se ejecutan en otro lado (como en un servidor, eto sirve para ver webs porque en el servidor solo hay comandos)
+
+
+![app web de radar](assets/images/img3.png)
+
+
+algo que quiero mencionar es que uso macos y se me rompió visual studio code, aí que lo ejecuto en mi servidor y lo visualizo como web a visual studio code, funciona perfecto, igual que la IDE, dejó alguna imágenes:
+
+
+![app web de radar](assets/images/img4.png)
+
+
+![app web de radar](assets/images/img5.png)
+
+
+no recuerdo como hice eo, pero es algo sencillo de hacer
+
+
 ### Modo demo (datos ficticios)
 
 ```bash
