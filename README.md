@@ -451,4 +451,17 @@ app.py         punto de entrada para Vercel (variable `app`); vercel.json
 VERCEL.md      despliegue en Vercel con PostgreSQL en Neon
 deploy/systemd unidades web, recolección y timer
 tests/         login, permisos, persistencia, adaptadores, red, recolector, análisis, alertas, panel, PostgreSQL/Vercel
+c
+
+## ingresar directamente (con la IP, ni localhost, ni un túnel SSH)
+
+ejecutar en la terminal (ubicado en el proyecto) el siguiente comando:
 ```
+uvicorn radar.web.app:create_app --factory --reload --host 0.0.0.0 --port 8000
+```
+
+eso escuchará todas las interfaces (0.0.0.0), en el puerto 8000
+el --reload es para que se apliquen cambios hechos, sin tener que levantar toda la aplicación (es como watch de node.js)
+de esta forma podrás entrar a la aplicación con ```IP:8000```
+esto sirve mucho para servidores, cuando invocás a la aplicación desde la IP del servidor y no desde localhost
+
