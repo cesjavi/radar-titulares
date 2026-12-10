@@ -462,7 +462,7 @@ https://radar-titulares.vercel.app/
 
 como es https, tiene un certificado ssl
 
-lo que se hace es redirigir de un dominio web mas simple (http://radar.from-ar.com/) con http (sin ceritficado ssl) hacia el original (https)
+lo que se hace es redirigir de un dominio web mas simple (http://radar.from-ar.com/) con http (sin certificado ssl) hacia el original (https)
 eso se hace mediante webhop del servicio dyn dns
 ```
 http://radar.from-ar.com/
