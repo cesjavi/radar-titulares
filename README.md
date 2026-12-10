@@ -451,7 +451,6 @@ app.py         punto de entrada para Vercel (variable `app`); vercel.json
 VERCEL.md      despliegue en Vercel con PostgreSQL en Neon
 deploy/systemd unidades web, recolección y timer
 tests/         login, permisos, persistencia, adaptadores, red, recolector, análisis, alertas, panel, PostgreSQL/Vercel
-c
 
 ## ingresar directamente (con la IP, ni localhost, ni un túnel SSH)
 
