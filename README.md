@@ -455,7 +455,7 @@ tests/         login, permisos, persistencia, adaptadores, red, recolector, aná
 
 ## como entrar
 
-la web original es:
+la web original es: (esta url original sigue funcionando, es la url original)
 ```
 https://radar-titulares.vercel.app/
 ```
@@ -468,7 +468,7 @@ eso se hace mediante webhop del servicio dyn dns
 http://radar.from-ar.com/
 ```
 
-no se puede habilitar el "cloaking" (que se muestre en la URL web http://radar.from-ar.com y que quede fija, osea que redirija su contenido web, pero la URL no), no se puede habilitar porque pasa de http a https (no certificado ssl a certificado ssl), en realidad se puede hacer, pero la idea es hacer las cosas simples por ahora, y con un dominio web común se puede realizar más simple (pero es pago).
+no se puede habilitar el "cloaking" (que se muestre en la URL web http://radar.from-ar.com y que quede fija, osea que redirija su contenido web, pero la URL no), no se puede habilitar porque pasa de http a https (no certificado ssl a certificado ssl) y además lo blockea vercel (osea entrarías a la url radar.from-ar.com y diría que fue blockeada la url), en realidad se puede hacer, pero la idea es hacer las cosas simples por ahora, y con un dominio web común se puede realizar más simple (pero es pago).
 
 
 el from-ar se eligió de entre una lista de dominios que ya existen (no es 100% libre, el from-ar quedaba simple y entendible, el subdominio radar si se escogió 100% libre)
