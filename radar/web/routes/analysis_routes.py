@@ -116,7 +116,9 @@ def group_list(request: Request, q: str = Query("", max_length=100),
     stmt = stmt.where(StoryGroup.hidden_at.is_not(None) if ocultos else StoryGroup.hidden_at.is_(None))
     if orden not in GROUP_ORDERS:
         orden = "recientes"
-    order = {"recientes": [StoryGroup.first_seen_at.desc().nulls_last()],
+    order = {"recientes": [StoryGroup.first_seen_at.desc().nulls_last(),
+                           StoryGroup.independent_media_count.desc(),
+                           StoryGroup.article_count.desc(), StoryGroup.id.desc()],
              "antiguos": [StoryGroup.first_seen_at.asc().nulls_last()],
              "notas": [StoryGroup.article_count.desc()],
              "medios": [StoryGroup.independent_media_count.desc(), StoryGroup.article_count.desc()],

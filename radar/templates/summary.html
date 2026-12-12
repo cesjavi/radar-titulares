@@ -140,7 +140,7 @@
         </select>
       </div>
 
-      {% if group_order != 'medios' or min_medios != 0 or limite != 6 %}
+      {% if group_order != 'recientes_medios' or min_medios != 0 or limite != 6 %}
       <a href="/" hx-get="/" hx-target="#grupos-destacados-container" hx-select="#grupos-destacados-container" hx-swap="outerHTML" hx-push-url="true" class="btn btn-small btn-ghost filter-reset">Restablecer</a>
       {% endif %}
     </form>

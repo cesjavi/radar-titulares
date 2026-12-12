@@ -2,10 +2,10 @@ from __future__ import annotations
 
 import json
 import re
-from datetime import timedelta
+from datetime import date, datetime, timedelta
 
 from fastapi import APIRouter, Depends, Query, Request
-from sqlalchemy import func, select
+from sqlalchemy import case, func, select
 from sqlalchemy.orm import Session, selectinload
 
 from radar.ai.service import current_group_analysis
@@ -30,19 +30,22 @@ from radar.queries import topic_condition, visible_articles
 from radar.seed import get_setting
 from radar.text import excluded_terms_pattern, normalize_for_search
 from radar.sources_status import STATE_LABELS, media_health
-from radar.timeutil import utcnow
+from radar.timeutil import to_local, utcnow
 from radar.web.deps import demo_visible, get_db, is_public, render, viewer
 
 router = APIRouter()
 
+DEFAULT_GROUP_ORDER = "recientes_medios"
 DASHBOARD_GROUP_ORDERS = {
+    "recientes_medios": "Más recientes y con más medios",
     "recientes": "Fecha (más reciente)",
-    "medios": "Más medios independientes",
-    "notas": "Más notas",
+    "medios": "Más medios independientes (histórico)",
+    "notas": "Más notas (histórico)",
     "actualizados": "Última actualización",
     "antiguos": "Fecha (más antigua)",
     "interes": "Por interés (clics y ocultos)",
 }
+RECENT_CANDIDATES = 300  # grupos recientes que se reordenan por día y cantidad de medios/notas
 INTEREST_CANDIDATES = 300  # grupos que se puntúan para el orden por interés
 # Sin una recolección exitosa en este lapso, el resumen avisa que los datos pueden estar atrasados.
 STALE_AFTER = timedelta(hours=6)
@@ -108,10 +111,22 @@ def _json(value: str | None, default):
         return default
 
 
+def _recent_cloned_key(g: StoryGroup):
+    """Día local más reciente primero; dentro de cada día, más medios independientes y más notas.
+
+    Los grupos de 2 o más medios independientes van siempre antes que los de 1 solo medio.
+    """
+    dt = g.first_seen_at
+    day = to_local(dt).date() if dt is not None else date.min
+    multi = 1 if (g.independent_media_count or 0) >= 2 else 0
+    return (multi, day, g.independent_media_count or 0, g.article_count or 0,
+            dt or datetime.min, g.id)
+
+
 @router.get("/")
 def summary(
     request: Request,
-    orden: str = Query("medios", max_length=20),
+    orden: str = Query(DEFAULT_GROUP_ORDER, max_length=20),
     min_medios: int = Query(0, ge=0, le=20),
     limite: int = Query(6, ge=1, le=48),
     db: Session = Depends(get_db),
@@ -123,7 +138,7 @@ def summary(
     if public:
         # Los visitantes ven una portada fija: sin filtros ni el orden por interés (que sale de los
         # clics y ocultos del equipo).
-        orden, min_medios, limite = "medios", 0, 6
+        orden, min_medios, limite = DEFAULT_GROUP_ORDER, 0, 6
 
     # Grupos destacados: notas de distintos medios con coincidencias léxicas
     group_stmt = (
@@ -150,7 +165,7 @@ def summary(
         group_stmt = group_stmt.where(StoryGroup.independent_media_count >= min_medios)
 
     if orden not in DASHBOARD_GROUP_ORDERS:
-        orden = "medios"
+        orden = DEFAULT_GROUP_ORDER
     interest_model, interest_note = None, None
     if orden == "interes":
         interest_model = relevance.load_model(db)
@@ -164,17 +179,20 @@ def summary(
                              f"{relevance.MIN_EXAMPLES} notas abiertas y {relevance.MIN_EXAMPLES} "
                              f"ocultas o excluidas (hay {got.get('positives', 0)} y "
                              f"{got.get('negatives', 0)}; se actualiza en cada análisis). "
-                             "Se muestra el orden por medios.")
+                             "Se muestra el orden más reciente por cantidad de medios.")
             interest_model = None
 
     order_by = {
-        "recientes": [StoryGroup.first_seen_at.desc().nulls_last(), StoryGroup.id.desc()],
-        "medios": [StoryGroup.independent_media_count.desc(), StoryGroup.first_seen_at.desc(), StoryGroup.id.desc()],
-        "notas": [StoryGroup.article_count.desc(), StoryGroup.first_seen_at.desc(), StoryGroup.id.desc()],
+        "recientes": [StoryGroup.first_seen_at.desc().nulls_last(),
+                      StoryGroup.independent_media_count.desc(), StoryGroup.article_count.desc(),
+                      StoryGroup.id.desc()],
+        "medios": [StoryGroup.independent_media_count.desc(), StoryGroup.article_count.desc(),
+                   StoryGroup.first_seen_at.desc(), StoryGroup.id.desc()],
+        "notas": [StoryGroup.article_count.desc(), StoryGroup.independent_media_count.desc(),
+                  StoryGroup.first_seen_at.desc(), StoryGroup.id.desc()],
         "actualizados": [StoryGroup.updated_at.desc().nulls_last(), StoryGroup.id.desc()],
         "antiguos": [StoryGroup.first_seen_at.asc().nulls_last(), StoryGroup.id.desc()],
-    }.get(orden, [StoryGroup.independent_media_count.desc(), StoryGroup.first_seen_at.desc(),
-                  StoryGroup.id.desc()])
+    }.get(orden)
 
     if limite not in (6, 12, 18, 24):
         limite = 6
@@ -191,6 +209,22 @@ def summary(
                                 .limit(INTEREST_CANDIDATES)).all()
         candidates.sort(key=lambda g: (-relevance.group_score(interest_model, g),
                                        -(g.independent_media_count or 0), -g.id))
+        for g in candidates:
+            if pattern is not None and _excluded(g, pattern):
+                excluded_count += 1
+            elif len(featured_raw) < limite:
+                featured_raw.append(g)
+        offset = 2000  # no entrar al bucle por tandas
+    elif order_by is None:
+        # Orden por defecto («recientes_medios»): día local más reciente primero y, dentro de cada
+        # día, las historias en más medios independientes y con más notas.
+        multi_first = case((StoryGroup.independent_media_count >= 2, 1), else_=0).desc()
+        candidates = db.scalars(
+            group_stmt.order_by(multi_first, StoryGroup.first_seen_at.desc().nulls_last(),
+                                StoryGroup.id.desc())
+            .limit(RECENT_CANDIDATES)
+        ).all()
+        candidates.sort(key=_recent_cloned_key, reverse=True)
         for g in candidates:
             if pattern is not None and _excluded(g, pattern):
                 excluded_count += 1
