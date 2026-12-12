@@ -1,4 +1,4 @@
-# SKILLS.md — Habilidades y comandos de Radar de Titulares
+# SKILLS.md — Habilidades y comandos de Notas Clonadas
 
 Catálogo de lo que se puede hacer con el proyecto y cómo. Las instrucciones de trabajo y los principios están en [AGENTS.md](AGENTS.md).
 

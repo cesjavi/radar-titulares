@@ -1,4 +1,4 @@
-# Radar de Titulares
+# Notas Clonadas
 
 Monitorea los titulares de diversos medios de comunicación, guarda su historial cronológico y detecta coincidencias temáticas y léxicas a través de un panel web en español, con temas de seguimiento y filtros configurables.
 

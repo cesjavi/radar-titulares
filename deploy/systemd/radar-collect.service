@@ -1,9 +1,9 @@
-# Radar de Titulares - ciclo de recolección y procesamiento:
+# Notas Clonadas - ciclo de recolección y procesamiento:
 # feeds → páginas → relaciones → IA (si está activada) → alertas → avisos.
 # Type=oneshot + timer: systemd no inicia otro ciclo mientras éste corre; además la app
 # toma un bloqueo de archivo (/var/lib/radar/collect.lock) contra ejecuciones manuales.
 [Unit]
-Description=Radar de Titulares (recolección y procesamiento)
+Description=Notas Clonadas (recolección y procesamiento)
 After=network-online.target
 Wants=network-online.target
 

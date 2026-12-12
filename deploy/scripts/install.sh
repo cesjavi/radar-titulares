@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Instalación inicial de Radar de Titulares en un VPS Linux (sin Docker).
+# Instalación inicial de Notas Clonadas en un VPS Linux (sin Docker).
 #
 #   sudo deploy/scripts/install.sh [DIR_FUENTE]
 #
@@ -46,7 +46,7 @@ else
     secret=$("$PYTHON_BIN" -c 'import secrets; print(secrets.token_urlsafe(48))')
     umask 027
     cat > "$RADAR_ENV_FILE" <<EOF
-# Radar de Titulares - entorno de producción. Permisos 0640 root:$RADAR_USER.
+# Notas Clonadas - entorno de producción. Permisos 0640 root:$RADAR_USER.
 RADAR_ENV=production
 RADAR_SECRET_KEY=$secret
 RADAR_DATA_DIR=$RADAR_VAR

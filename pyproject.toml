@@ -1,7 +1,7 @@
 [project]
 name = "radar-titulares"
 version = "0.1.0"
-description = "Radar de Titulares: monitoreo de Perfil, El Destape Web e Infobae"
+description = "Notas Clonadas: monitoreo de Perfil, El Destape Web e Infobae"
 requires-python = ">=3.11"
 # Vercel instala desde acá (ignora requirements.txt cuando existe [project]): mantener ambas listas iguales.
 dependencies = [

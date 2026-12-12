@@ -428,7 +428,7 @@ def cmd_demo_clear(_args) -> int:
 def main(argv: list[str] | None = None) -> int:
     from radar.collector.adapters import ADAPTERS
 
-    parser = argparse.ArgumentParser(prog="radar", description="Radar de Titulares")
+    parser = argparse.ArgumentParser(prog="radar", description="Notas Clonadas")
     parser.add_argument("-v", "--verbose", action="store_true")
     sub = parser.add_subparsers(dest="command", required=True)
 

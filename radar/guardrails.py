@@ -1,4 +1,4 @@
-"""Sistema centralizado de Guardrails de Radar de Titulares.
+"""Sistema centralizado de Guardrails de Notas Clonadas.
 
 Implementa y documenta las restricciones epistemológicas, de seguridad, de red,
 de anti-alucinación y de costos del sistema.

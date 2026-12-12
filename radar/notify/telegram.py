@@ -46,7 +46,7 @@ def build_message(alert: Alert) -> str:
     base = os.getenv("RADAR_PUBLIC_URL", "http://127.0.0.1:8000").rstrip("/")
     title = alert.title if len(alert.title) <= 160 else alert.title[:159] + "…"
     lines = [
-        f"Radar de Titulares · prioridad {alert.priority.upper()}"
+        f"Notas Clonadas · prioridad {alert.priority.upper()}"
         + (f" (actualizada v{alert.version})" if alert.version > 1 else ""),
         f"{alert.independent_media_count} medios: {media}",
         title,

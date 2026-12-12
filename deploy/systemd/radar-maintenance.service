@@ -1,7 +1,7 @@
-# Radar de Titulares - mantenimiento diario: backup consistente (API de SQLite, verificado,
+# Notas Clonadas - mantenimiento diario: backup consistente (API de SQLite, verificado,
 # con rotación) y luego retención del histórico. Si el backup falla, no se purga nada.
 [Unit]
-Description=Radar de Titulares (backup y retención)
+Description=Notas Clonadas (backup y retención)
 After=network.target
 
 [Service]

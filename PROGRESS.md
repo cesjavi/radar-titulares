@@ -1,4 +1,4 @@
-# PROGRESS — Radar de Titulares
+# PROGRESS — Notas Clonadas
 
 ## Etapa 1: base funcional (2026-10-04) ✅
 

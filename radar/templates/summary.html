@@ -1,10 +1,10 @@
 {% extends "base.html" %}
-{% block title %}Radar de Titulares — Coincidencias entre medios{% endblock %}
+{% block title %}Notas Clonadas — Coincidencias entre medios{% endblock %}
 {% block content %}
 <div id="resumen" hx-get="{{ request.url.path }}{% if request.url.query %}?{{ request.url.query }}{% endif %}" hx-trigger="every 120s" hx-select="#resumen" hx-target="this" hx-swap="outerHTML">
   <div class="dashboard-hero">
     <div class="hero-content">
-      <h1 class="hero-title">Radar de Titulares</h1>
+      <h1 class="hero-title">Notas Clonadas</h1>
       <p class="hero-subtitle">
         Seguimiento periódico de titulares de medios argentinos: agrupa <strong>notas de distintos medios que comparten palabras, frases o nombres</strong>. Compartir palabras no indica que el mensaje sea el mismo ni que haya coordinación. A pedido, una <strong>lectura del tono con IA</strong> que pasa por revisión humana.
       </p>

@@ -1,5 +1,5 @@
 [Unit]
-Description=Radar de Titulares: backup y retención diarios
+Description=Notas Clonadas: backup y retención diarios
 
 [Timer]
 # 07:30 UTC = 04:30 en Buenos Aires

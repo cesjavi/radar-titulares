@@ -1,9 +1,9 @@
 ---
 name: radar-auditar
-description: Audita Radar de Titulares contra los principios del producto (sin causalidad, réplicas, afirmaciones opuestas, revisiones, seguridad, secretos, recursos, backups) comprobando el comportamiento real y no solo la documentación. Usar antes de dar por listo un cambio grande o ante "auditá el sistema".
+description: Audita Notas Clonadas contra los principios del producto (sin causalidad, réplicas, afirmaciones opuestas, revisiones, seguridad, secretos, recursos, backups) comprobando el comportamiento real y no solo la documentación. Usar antes de dar por listo un cambio grande o ante "auditá el sistema".
 ---
 
-# Auditar Radar de Titulares
+# Auditar Notas Clonadas
 
 Inspeccioná el código **y comprobá el comportamiento**; no te basés solo en README o PROGRESS.md. No declares el sistema listo para producción si quedan fallos críticos, y no inventes noticias, relaciones, mediciones ni resultados de pruebas. Diferenciá siempre lo verificado con **fixtures** de lo verificado con **datos reales**.
 

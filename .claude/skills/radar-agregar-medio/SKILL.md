@@ -1,9 +1,9 @@
 ---
 name: radar-agregar-medio
-description: Suma un medio nuevo a Radar de Titulares (descubrir fuentes públicas, escribir el adaptador, probarlo con datos reales y documentarlo). Usar cuando el usuario pida "agregar el medio X" o cuando una fuente existente cambie de estructura.
+description: Suma un medio nuevo a Notas Clonadas (descubrir fuentes públicas, escribir el adaptador, probarlo con datos reales y documentarlo). Usar cuando el usuario pida "agregar el medio X" o cuando una fuente existente cambie de estructura.
 ---
 
-# Agregar un medio a Radar de Titulares
+# Agregar un medio a Notas Clonadas
 
 Leé primero `AGENTS.md` (principios y restricciones). Un adaptador por medio, en `radar/collector/adapters/`. Seguí los pasos en orden; el caso de referencia es `pagina12.py`.
 

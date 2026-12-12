@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Comparación · Radar de Titulares{% endblock %}
+{% block title %}Comparación · Notas Clonadas{% endblock %}
 {% macro segs(parts) %}{% for text, on in parts %}{% if on %}<mark>{{ text }}</mark>{% else %}{{ text }}{% endif %}{% endfor %}{% endmacro %}
 {% block content %}
 <p><a href="/grupos">← Grupos</a>{% for g in groups %} · <a href="/grupos/{{ g.id }}">Grupo #{{ g.id }}</a>{% endfor %}</p>

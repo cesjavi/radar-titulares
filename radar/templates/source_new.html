@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{{ 'Agregar fuente' if media_slug else 'Agregar medio' }} · Radar de Titulares{% endblock %}
+{% block title %}{{ 'Agregar fuente' if media_slug else 'Agregar medio' }} · Notas Clonadas{% endblock %}
 {% block content %}
 <h1>{{ 'Agregar fuente a ' ~ name if media_slug else 'Agregar medio' }}</h1>
 <p class="muted small">El sistema busca los feeds del sitio y los prueba antes de guardar. Solo se leen titulares, bajadas y metadatos públicos: se respeta <code>robots.txt</code> y no se evade ningún bloqueo. Un medio agregado así usa reglas genéricas: la sección sale de la URL y no se reconocen republicaciones salvo las firmadas por agencias.</p>

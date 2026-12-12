@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Ejecuciones · Radar de Titulares{% endblock %}
+{% block title %}Ejecuciones · Notas Clonadas{% endblock %}
 {% block content %}
 <h1>Ejecuciones y errores</h1>
 <p class="small muted">Últimas 24 h: {% for k, v in stats.items() %}{{ k }} {{ v }}{% if not loop.last %} · {% endif %}{% else %}sin ejecuciones{% endfor %}</p>

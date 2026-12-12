@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{{ data.name ~ ' · ' if data and data.total else '' }}Informe por nombre · Radar de Titulares{% endblock %}
+{% block title %}{{ data.name ~ ' · ' if data and data.total else '' }}Informe por nombre · Notas Clonadas{% endblock %}
 {% block scripts %}{% if data and data.total %}<script src="{{ url_for('static', path='js/graph.js') }}" defer></script>{% endif %}{% endblock %}
 {% block content %}
 <div class="report">

@@ -1,9 +1,9 @@
 ---
 name: radar-operar
-description: Levanta y opera Radar de Titulares en local (panel, recolección, análisis, alertas, IA, backups, vista pública) y diagnostica fuentes caídas, alertas o configuración. Usar para "cómo la levanto", "no aparecen noticias", "por qué sale modo demo", "revisá las fuentes" o "hacé un backup".
+description: Levanta y opera Notas Clonadas en local (panel, recolección, análisis, alertas, IA, backups, vista pública) y diagnostica fuentes caídas, alertas o configuración. Usar para "cómo la levanto", "no aparecen noticias", "por qué sale modo demo", "revisá las fuentes" o "hacé un backup".
 ---
 
-# Operar Radar de Titulares
+# Operar Notas Clonadas
 
 Leé `AGENTS.md` para los principios y `skills.md` para la lista completa de comandos. En Windows usá **siempre** `.\.venv-win\Scripts\python` (el `.venv` del proyecto quedó atado a WSL). No corras la app desde Windows y WSL a la vez sobre la misma base.
 

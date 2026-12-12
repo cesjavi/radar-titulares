@@ -1,5 +1,5 @@
 [Unit]
-Description=Radar de Titulares: recolección cada 10 minutos
+Description=Notas Clonadas: recolección cada 10 minutos
 
 [Timer]
 OnBootSec=3min

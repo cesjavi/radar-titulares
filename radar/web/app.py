@@ -53,7 +53,7 @@ def schema_outdated(exc: Exception) -> bool:
 def create_app() -> FastAPI:
     settings = get_settings()
     app = FastAPI(
-        title="Radar de Titulares", version=__version__,
+        title="Notas Clonadas", version=__version__,
         docs_url=None, redoc_url=None, openapi_url=None,
     )
 

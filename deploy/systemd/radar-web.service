@@ -1,6 +1,6 @@
-# Radar de Titulares - panel web (FastAPI/uvicorn, un solo worker, solo localhost).
+# Notas Clonadas - panel web (FastAPI/uvicorn, un solo worker, solo localhost).
 [Unit]
-Description=Radar de Titulares (panel web)
+Description=Notas Clonadas (panel web)
 After=network.target
 StartLimitIntervalSec=300
 StartLimitBurst=5

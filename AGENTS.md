@@ -1,4 +1,4 @@
-# AGENTS.md — Radar de Titulares
+# AGENTS.md — Notas Clonadas
 
 Guía para agentes y desarrolladores que trabajen en este repositorio. Complementa a [README.md](README.md) (uso), [DEPLOYMENT.md](DEPLOYMENT.md) (VPS) y [PROGRESS.md](PROGRESS.md) (decisiones e historial). Las habilidades reutilizables están en [skills.md](skills.md) y en `.claude/skills/`.
 
