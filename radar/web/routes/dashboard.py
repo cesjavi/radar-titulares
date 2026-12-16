@@ -6,7 +6,7 @@ from datetime import date, datetime, timedelta
 
 from fastapi import APIRouter, Depends, Query, Request
 from sqlalchemy import case, func, select
-from sqlalchemy.orm import Session, selectinload
+from sqlalchemy.orm import Session, load_only, selectinload
 
 from radar.ai.service import current_group_analysis
 from radar.analysis import relevance, trends
@@ -143,11 +143,6 @@ def summary(
     # Grupos destacados: notas de distintos medios con coincidencias léxicas
     group_stmt = (
         select(StoryGroup)
-        .options(
-            selectinload(StoryGroup.members)
-            .selectinload(StoryGroupMember.article)
-            .selectinload(Article.media)
-        )
         .where(StoryGroup.status == "open", StoryGroup.article_count >= 1,
                StoryGroup.hidden_at.is_(None))
     )
@@ -200,6 +195,17 @@ def summary(
     # Los términos excluidos se aplican en Python (sin tildes, por palabra completa), así que se
     # leen tandas hasta completar el límite.
     pattern = excluded_terms_pattern(get_setting(db, "summary_excluded_terms"))
+    group_stmt = group_stmt.options(load_only(
+        StoryGroup.title, StoryGroup.first_seen_at, StoryGroup.independent_media_count,
+        StoryGroup.article_count, raiseload=True,
+    ))
+    # Los candidatos solo necesitan sus titulares para excluir términos o puntuar por interés.
+    # En el orden público sin exclusiones no se consultan sus artículos en esta fase.
+    if interest_model is not None or pattern is not None:
+        columns = (Article.title, Article.subtitle) if interest_model is not None else (Article.title,)
+        group_stmt = group_stmt.options(selectinload(StoryGroup.members)
+                                        .selectinload(StoryGroupMember.article)
+                                        .load_only(*columns, raiseload=True))
     featured_raw, excluded_count, offset, batch = [], 0, 0, limite if pattern is None else 60
     if interest_model is not None:
         # Se puntúan los grupos más recientes y se reordenan en Python; el empate lo decide la
@@ -243,6 +249,25 @@ def summary(
         offset += batch
     hidden_count = db.scalar(select(func.count(StoryGroup.id)).where(
         StoryGroup.status == "open", StoryGroup.hidden_at.is_not(None))) or 0
+
+    selected_ids = [g.id for g in featured_raw]
+    if selected_ids:
+        # Mantener el orden calculado y ampliar únicamente los artículos de los grupos visibles.
+        # populate_existing sustituye la carga ligera de candidatos cuando se usó arriba.
+        selected = db.scalars(
+            select(StoryGroup).where(StoryGroup.id.in_(selected_ids))
+            .options(selectinload(StoryGroup.members)
+                     .selectinload(StoryGroupMember.article)
+                     .options(
+                         load_only(Article.media_id, Article.title, Article.published_at,
+                                   Article.published_precision, Article.is_syndicated,
+                                   raiseload=True),
+                         selectinload(Article.media).load_only(Media.name, Media.slug, raiseload=True),
+                     ))
+            .execution_options(populate_existing=True)
+        )
+        by_id = {group.id: group for group in selected}
+        featured_raw = [by_id[gid] for gid in selected_ids if gid in by_id]
 
     visible_article_ids, visible_article_ranks = [], []
     for rank, group in enumerate(featured_raw, 1):

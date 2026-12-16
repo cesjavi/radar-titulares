@@ -19,10 +19,10 @@ from dataclasses import dataclass
 from datetime import timedelta
 
 from sqlalchemy import delete, or_, select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, load_only
 
 from radar.analysis import ALGORITHM_VERSION
-from radar.analysis.engine import _to_doc
+from radar.analysis.engine import DOC_ARTICLE_COLUMNS, _to_doc
 from radar.analysis.relations import RULES, Corpus, Doc
 from radar.models import Article, Media, PostArticleLink, SocialAccount, SocialPost
 from radar.social import SOCIAL_VERSION
@@ -99,9 +99,12 @@ def _load(db: Session, now) -> tuple[list[tuple[SocialPost, SocialAccount]], lis
         select(SocialPost, SocialAccount).join(SocialAccount)
         .where(SocialPost.posted_at >= since).order_by(SocialPost.posted_at.desc())
         .limit(MAX_POSTS)).all()
+    if not posts:
+        return [], []
     articles = db.scalars(
-        select(Article).where(Article.is_demo.is_(False),
-                              or_(Article.first_seen_at >= since, Article.published_at >= since))
+        select(Article).options(load_only(*DOC_ARTICLE_COLUMNS, raiseload=True))
+        .where(Article.is_demo.is_(False),
+               or_(Article.first_seen_at >= since, Article.published_at >= since))
         .order_by(Article.first_seen_at.desc()).limit(MAX_ARTICLES)).all()
     return [(p, a) for p, a in posts], list(articles)
 
@@ -116,10 +119,12 @@ def _explicit_links(db: Session, posts: list[tuple[SocialPost, SocialAccount]]) 
     keys = list(wanted)
     for start in range(0, len(keys), 400):
         chunk = keys[start:start + 400]
-        for art in db.scalars(select(Article).where(Article.canonical_url.in_(chunk),
-                                                    Article.is_demo.is_(False))):
-            for post in wanted.get(art.canonical_url, []):
-                found[(post.id, art.id)] = art.canonical_url
+        for article_id, url in db.execute(
+            select(Article.id, Article.canonical_url)
+            .where(Article.canonical_url.in_(chunk), Article.is_demo.is_(False))
+        ):
+            for post in wanted.get(url, []):
+                found[(post.id, article_id)] = url
     return found
 
 
@@ -165,7 +170,11 @@ def link_posts(db: Session, now=None) -> LinkSummary:
     # Los artículos enlazados pueden estar fuera de la ventana: se cargan para fechar el vínculo.
     missing = {art_id for _p, art_id in candidates if art_id not in by_article}
     for start in range(0, len(missing), 400):
-        for art in db.scalars(select(Article).where(Article.id.in_(sorted(missing)[start:start + 400]))):
+        for art in db.scalars(
+            select(Article).options(load_only(
+                Article.id, Article.published_at, Article.published_precision, raiseload=True))
+            .where(Article.id.in_(sorted(missing)[start:start + 400]))
+        ):
             by_article[art.id] = art
 
     existing: dict[tuple[int, int], PostArticleLink] = {}
