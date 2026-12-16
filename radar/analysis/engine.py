@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 from datetime import timedelta
 
 from sqlalchemy import delete, false, or_, select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, load_only
 
 from radar.analysis import ALGORITHM_VERSION
 from radar.analysis import textproc as tp
@@ -62,6 +62,14 @@ class AnalysisSummary:
     trends: dict = field(default_factory=dict)
 
 
+# Campos que _to_doc usa tanto para notas como para el cruce con redes.
+DOC_ARTICLE_COLUMNS = (
+    Article.id, Article.media_id, Article.title, Article.subtitle, Article.canonical_url,
+    Article.is_demo, Article.is_syndicated, Article.origin_label, Article.published_at,
+    Article.published_precision, Article.first_seen_at,
+)
+
+
 def _to_doc(a: Article, media_names: dict[int, str], recent: bool) -> Doc:
     return Doc(
         id=a.id, media_id=a.media_id, title=a.title, subtitle=a.subtitle,
@@ -76,8 +84,11 @@ def load_docs(db: Session, now=None) -> list[Doc]:
     now = now or utcnow()
     since = now - timedelta(hours=RECENT_HOURS)
     media_names = dict(db.execute(select(Media.id, Media.name)).all())
+    # matching_topics también usa los tokens; no necesita el cuerpo ni metadatos de ingesta.
+    articles = select(Article).options(load_only(
+        *DOC_ARTICLE_COLUMNS, Article.search_tokens, Article.search_text, raiseload=True))
     recent = db.scalars(
-        select(Article)
+        articles
         .where(or_(Article.first_seen_at >= since, Article.published_at >= since))
         .order_by(Article.first_seen_at.desc()).limit(MAX_RECENT_DOCS)
     ).all()
@@ -99,7 +110,7 @@ def load_docs(db: Session, now=None) -> list[Doc]:
             break
         escaped = term.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
         rows = db.scalars(
-            select(Article)
+            articles
             .where(Article.first_seen_at < since, Article.first_seen_at >= hist_since,
                    Article.search_text.like(f"%{escaped}%", escape="\\"))
             .order_by(Article.first_seen_at.desc()).limit(HISTORY_PER_TERM)
