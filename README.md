@@ -508,8 +508,23 @@ ejecutar en la terminal (ubicado en el proyecto) el siguiente comando:
 uvicorn radar.web.app:create_app --factory --reload --host 0.0.0.0 --port 8000
 ```
 
-eso escuchará todas las interfaces (0.0.0.0), en el puerto 8000
-el --reload es para que se apliquen cambios hechos, sin tener que levantar toda la aplicación (es como watch de node.js)
-de esta forma podrás entrar a la aplicación con ```IP:8000```
-esto sirve mucho para servidores, cuando invocás a la aplicación desde la IP del servidor y no desde localhost
+## como entrar
+
+la web original es: (esta url original sigue funcionando, es la url original)
+```
+https://radar-titulares.vercel.app/
+```
+
+como es https, tiene un certificado ssl
+
+lo que se hace es redirigir de un dominio web mas simple (http://radar.from-ar.com/) con http (sin certificado ssl) hacia el original (https)
+eso se hace mediante webhop del servicio dyn dns
+```
+http://radar.from-ar.com/
+```
+
+no se puede habilitar el "cloaking" (que se muestre en la URL web http://radar.from-ar.com y que quede fija, osea que redirija su contenido web, pero la URL no), no se puede habilitar porque pasa de http a https (no certificado ssl a certificado ssl) y además lo blockea vercel (osea entrarías a la url radar.from-ar.com y diría que fue blockeada la url), en realidad se puede hacer, pero la idea es hacer las cosas simples por ahora, y con un dominio web común se puede realizar más simple (pero es pago).
+
+
+el from-ar se eligió de entre una lista de dominios que ya existen (no es 100% libre, el from-ar quedaba simple y entendible, el subdominio radar si se escogió 100% libre)
 
