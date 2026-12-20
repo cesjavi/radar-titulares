@@ -23,7 +23,7 @@ eso toma la docker image creada mi-app-radar:1.0 y ejecuta un docker container c
 
 la imagen hay que ir actualizandole el nombre en docker-compose.yml, se puede automatizar mas eso, pero esta mas bueno ser consciente de lo que se está haciendo
 
-si ingresas a http://ip-privada:10000 ya funciona porque está el container ejecutandose
+si ingresas a http://ip-privada:10000 (en mi caso 192.168.0.56) ya funciona porque está el container ejecutandose
 ---
 
 para visualizar los containers funcionando:
