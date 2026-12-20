@@ -1,6 +1,7 @@
 services:
   radar:
     image: mi-app-radar:1.0
+    container_name: radarapp
     ports:
       - "10000:8000"
     env_file:
