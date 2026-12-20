@@ -8,7 +8,8 @@ services:
       - .env
     environment:
       RADAR_DATA_DIR: /app/data
-      RADAR_ENV: production
+      # esto lo comento xq es muy importante q no diga production, sino no se puede iniciar sesion, ni siquiera se fija la contraseña
+      #RADAR_ENV: development
     volumes:
       - radar-data:/app/data
     restart: unless-stopped
