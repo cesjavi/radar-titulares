@@ -33,3 +33,19 @@ docker ps
 ```
 
 ahí se ve que imagen esta funcionando y cual mapeo de puertos tiene (contenedor docker a localhost del servidor 8000 a 10000)
+
+---
+
+para ingresar con el usuario admin debes crear una contraseña
+
+primero debes tener el nombre id del contenedor (ej: f5f70e896dc8) (y terminal interactiva -it y la shell ssh)
+
+```
+docker exec -it f5f70e896dc8 sh
+```
+
+una vez dentro de la terminal sh, debes elegir una contraseña para admin de 12 caracteres:
+
+```
+python -m radar create-admin admin
+```
