@@ -49,3 +49,20 @@ una vez dentro de la terminal sh, debes elegir una contraseña para admin de 12 
 ```
 python -m radar create-admin admin
 ```
+
+---
+
+como recolectar datos
+
+
+primero debemos entrar a la terminal del contenedor docker:
+
+```
+docker radarapp exec -it sh
+```
+
+una vez dentro, recolectamos datos:
+
+```
+python -m radar demo-load
+```
