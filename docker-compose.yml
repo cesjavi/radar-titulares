@@ -1,0 +1,17 @@
+services:
+  radar:
+    container_name: contenedorradar
+    image: mi-app-radar:1.0
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      RADAR_DATA_DIR: /app/data
+      RADAR_ENV: production
+    volumes:
+      - radar-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  radar-data:
