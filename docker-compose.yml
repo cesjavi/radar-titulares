@@ -1,0 +1,18 @@
+services:
+  radar:
+    image: mi-app-radar:1.0
+    container_name: radarapp
+    ports:
+      - "10000:8000"
+    env_file:
+      - .env
+    environment:
+      RADAR_DATA_DIR: /app/data
+      # esto lo comento xq es muy importante q no diga production, sino no se puede iniciar sesion, ni siquiera se fija la contraseña
+      #RADAR_ENV: development
+    volumes:
+      - radar-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  radar-data:
