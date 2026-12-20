@@ -1,6 +1,5 @@
 services:
   radar:
-    container_name: contenedorradar
     image: mi-app-radar:1.0
     ports:
       - "10000:8000"

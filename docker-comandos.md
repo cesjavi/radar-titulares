@@ -19,9 +19,9 @@ y para el docker-compose.yml ejecutar en el mismo lugar donde esta:
 ```
 docker compose up -d
 ```
-eso toma la docker image creada mi-app-radar:1.0 y ejecuta un docker container con esa docker image y el nombre del container esta configurado dentro de docker-compose.yml
+eso toma la docker image creada mi-app-radar:1.0 y ejecuta un docker container con esa docker image y el nombre del container es un id extraño como f5f70e896dc8
 
-la imagen hay que ir actualizandole el nombre en docker-compose.yml, se puede automatizar mas eso, pero esta mas bueno ser consciente de lo que se está haciendo
+la imagen hay que ir actualizandole su nombre en docker-compose.yml, se puede automatizar mas eso, pero esta mas bueno ser consciente de lo que se está haciendo
 
 si ingresas a http://ip-privada:10000 (en mi caso 192.168.0.56) ya funciona porque está el container ejecutandose
 ---
