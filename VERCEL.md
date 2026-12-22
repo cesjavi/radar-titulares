@@ -86,6 +86,58 @@ curl https://TU-DOMINIO/salud
 - `base: true` confirma que la función llega a Neon. `degradado` solo indica que la última recolección tiene más de 30 minutos (esperable antes de la primera).
 - Si da 500: ver los logs de la función. Los motivos habituales son `RADAR_SECRET_KEY` faltante, base sin migrar (`init-db`) o una URL de Neon incorrecta.
 
+## Actualizar el despliegue (comandos)
+
+El repositorio ya está vinculado al proyecto `notasclonadas` de Vercel (`.vercel/project.json`, ignorado por git). Para subir una versión nueva desde Windows:
+
+```powershell
+# 0. Una sola vez: instalar la CLI e iniciar sesión
+npm i -g vercel
+vercel login
+vercel link                      # solo si falta .vercel/ (elegí el proyecto notasclonadas)
+
+# 1. Código al día
+git pull --ff-only
+
+# 2. Si hay migraciones nuevas en alembic/versions: aplicarlas ANTES de desplegar, con la URL directa
+vercel env pull .env.vercel --environment=production   # baja las variables (no se versiona: .env.*)
+$env:RADAR_DATABASE_URL = "<cadena CON pooler de .env.vercel>"
+$env:RADAR_DATABASE_URL_DIRECT = "<cadena directa, sin -pooler>"
+$env:RADAR_SECRET_KEY = "<la de .env.vercel>"
+.\.venv-win\Scripts\python -m radar init-db
+Remove-Item .env.vercel                                 # no dejar secretos en el disco
+
+# 3. Desplegar a producción
+vercel --prod                    # o: git push, si el proyecto está conectado a GitHub
+
+# 4. Verificar
+curl.exe https://notasclonadas.vercel.app/salud
+```
+
+Si el proyecto de Vercel está conectado al repositorio de GitHub, cada `git push` a `main` despliega solo y el paso 3 sobra; la migración del paso 2 igual va **antes** del push.
+
+## Dominio propio `.com.ar`
+
+Los `.com.ar` se registran en [NIC Argentina](https://nic.ar), que no ofrece DNS propio: solo **delega** el dominio a los servidores de nombres que indiques. Lo más simple es delegarlo a Vercel, como ya está `aicontab.com.ar`.
+
+1. **Agregar el dominio al proyecto:**
+   ```powershell
+   vercel domains add midominio.com.ar notasclonadas
+   vercel domains add www.midominio.com.ar notasclonadas
+   ```
+   (o en el panel: proyecto → **Settings → Domains → Add**). Vercel muestra qué falta configurar.
+2. **Delegar en NIC Argentina:** entrá con tu clave fiscal a nic.ar → **Mis dominios** → el dominio → **Delegar**, y cargá los servidores que indica Vercel (normalmente `ns1.vercel-dns.com` y `ns2.vercel-dns.com`). NIC suele aplicar el cambio en minutos, pero la propagación puede tardar hasta 24–48 h.
+   - **Alternativa** si querés mantener el DNS en otro proveedor (Cloudflare, el de tu correo, etc.): delegá a ese proveedor y creá ahí los registros que muestra Vercel en Settings → Domains (un `A` para `midominio.com.ar` y un `CNAME` para `www`). Usá los valores que da Vercel para tu proyecto, no los de un tutorial viejo.
+3. **Redirección:** en Settings → Domains, dejá un dominio como principal (por ejemplo `midominio.com.ar`) y el otro con **Redirect** hacia él.
+4. **Comprobar:**
+   ```powershell
+   vercel domains inspect midominio.com.ar   # estado de la delegación y del certificado
+   curl.exe https://midominio.com.ar/salud
+   ```
+   Vercel emite el certificado HTTPS solo cuando el dominio ya apunta a él.
+
+La aplicación no necesita cambios: no fija el nombre del host, las cookies valen para el dominio desde el que se entra y `RADAR_ENV=production` agrega HSTS. Las sesiones abiertas en `notasclonadas.vercel.app` no pasan al dominio nuevo (hay que volver a iniciar sesión), y los crons siguen funcionando igual. Si la extensión de Chrome para X apunta a la URL de Vercel, cambiale la dirección del panel en sus opciones.
+
 ## Recolección con Vercel Cron
 
 **Plan Hobby (configurado en `vercel.json`):** Hobby admite hasta 100 crons por proyecto, pero cada uno corre **una vez por día** y se dispara en cualquier momento de su hora (±59 min). Para pasar más seguido se repite la tarea en varias entradas diarias (con `&franja=HH`, que solo hace única la ruta y se ignora), **una tarea por hora** para que no se pisen. Si igual se superponen, el bloqueo hace que la segunda responda "omitido".

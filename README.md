@@ -463,7 +463,7 @@ python -m radar init-db        # las migraciones usan la conexión directa (sin 
 - **Tamaño:** medido en PostgreSQL local, unos 7,4 KB por nota más 7,9 MB de base vacía. Con el plan gratuito de Neon (1 GB) conviene `RADAR_RETENTION_DAYS=90`.
 - **Pruebas:** `pytest` corre sobre SQLite; con `RADAR_TEST_PG_URL=postgresql://usuario@host:puerto/base_de_pruebas` la misma suite corre sobre PostgreSQL (un esquema descartable por prueba; las específicas de SQLite se omiten y las de `pg_dump` se activan).
 
-Despliegue en Vercel con Neon (incluida la integración del Marketplace): [VERCEL.md](VERCEL.md). Ojo: Vercel instala las dependencias desde `pyproject.toml`, que debe repetir las de `requirements.txt`.
+Despliegue en Vercel con Neon (incluida la integración del Marketplace), comandos para actualizarlo y cómo conectar un dominio `.com.ar`: [VERCEL.md](VERCEL.md). Ojo: Vercel instala las dependencias desde `pyproject.toml`, que debe repetir las de `requirements.txt`.
 
 ## Producción (VPS Linux, 2 GB de RAM)
 
